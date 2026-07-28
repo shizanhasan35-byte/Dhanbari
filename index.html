@@ -6,189 +6,288 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dhanbari Upazila Directory</title>
 
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Poppins', sans-serif;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f7f6;
-      color: #333;
+      background-color: #f0f4f8;
+      color: #2d3748;
     }
 
-    /* Header Styling */
+    /* Modern Header */
     header {
-      background: linear-gradient(135deg, #0a7d3b, #11b054);
+      background: linear-gradient(135deg, #059669, #10b981);
       color: white;
-      padding: 35px 20px;
+      padding: 45px 20px 65px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 10px 25px rgba(5, 150, 105, 0.2);
     }
 
     header h1 {
-      font-size: 36px;
-      margin-bottom: 8px;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
     }
 
-    /* Container */
+    header p {
+      margin-top: 8px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Main Layout Container */
     .container {
       width: 90%;
-      max-width: 1100px;
-      margin: -20px auto 40px auto;
+      max-width: 1150px;
+      margin: -40px auto 50px;
     }
 
     /* Map Box */
-    .map {
-      height: 350px;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      border: 4px solid white;
+    .map-card {
+      background: white;
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
     }
 
-    .map iframe {
+    .map-container {
+      height: 380px;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .map-container iframe {
       width: 100%;
       height: 100%;
       border: 0;
     }
 
-    /* Search Bar */
+    /* Search Section */
     .search-box {
-      margin: 25px 0;
+      position: relative;
+      margin-bottom: 35px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 16px 22px;
+      padding: 18px 25px 18px 55px;
       font-size: 16px;
       border-radius: 50px;
-      border: 1px solid #ddd;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 2px solid #e2e8f0;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
       outline: none;
+      transition: all 0.3s ease;
     }
 
     .search-box input:focus {
-      border-color: #0a7d3b;
+      border-color: #059669;
+      box-shadow: 0 10px 25px rgba(5, 150, 105, 0.15);
     }
 
-    /* Shop Cards Grid */
-    .cards {
+    .search-box i {
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #a0aec0;
+      font-size: 18px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 25px;
     }
 
     .card {
       background: white;
-      border-radius: 14px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       flex-direction: column;
+      position: relative;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      height: 190px;
+      width: 100%;
+      overflow: hidden;
+      background-color: #edf2f7;
     }
 
     .card-img {
       width: 100%;
-      height: 180px;
+      height: 100%;
       object-fit: cover;
-      background-color: #eee;
     }
 
-    .card-body {
-      padding: 20px;
-      flex-grow: 1;
+    .category-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(5, 150, 105, 0.9);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-content {
+      padding: 22px;
       display: flex;
       flex-direction: column;
+      flex-grow: 1;
       justify-content: space-between;
     }
 
-    .card h3 {
-      color: #0a7d3b;
-      margin-bottom: 8px;
+    .card-title {
       font-size: 20px;
+      font-weight: 600;
+      color: #1a202c;
+      margin-bottom: 8px;
     }
 
-    .card p {
-      color: #666;
+    .card-info {
       font-size: 14px;
+      color: #718096;
       margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .call-btn {
-      display: inline-block;
-      margin-top: 12px;
-      background: #0a7d3b;
+    .card-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-call {
+      flex: 1;
+      background: #059669;
       color: white;
       text-decoration: none;
-      padding: 10px;
+      padding: 12px;
       text-align: center;
-      border-radius: 8px;
-      font-weight: bold;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
     }
 
-    /* Admin Toggle Button & Modal */
-    .admin-toggle {
-      text-align: center;
-      margin: 40px 0 20px 0;
+    .btn-call:hover {
+      background: #047857;
     }
 
-    .btn-secondary {
-      background: #444;
-      color: white;
+    /* Hidden Admin Panel */
+    .admin-trigger {
+      text-align: center;
+      margin: 50px 0 20px;
+    }
+
+    .btn-admin-access {
+      background: transparent;
+      border: 2px dashed #cbd5e0;
+      color: #718096;
       padding: 10px 20px;
-      border: none;
-      border-radius: 8px;
+      border-radius: 30px;
       cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
     }
 
-    .admin-panel {
+    .btn-admin-access:hover {
+      border-color: #059669;
+      color: #059669;
+    }
+
+    .admin-form-card {
       display: none;
       background: white;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-      margin-top: 20px;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      margin-top: 25px;
     }
 
-    .admin-panel h2 {
-      color: #0a7d3b;
+    .admin-form-card h2 {
+      color: #059669;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .form-group {
       margin-bottom: 15px;
     }
 
-    .admin-panel input {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #4a5568;
     }
 
-    .btn-primary {
-      background: #0a7d3b;
+    .form-control {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #059669;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #059669;
       color: white;
       border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      cursor: pointer;
+      padding: 15px;
+      border-radius: 12px;
       font-size: 16px;
-      width: 100%;
+      font-weight: 600;
+      cursor: pointer;
       margin-top: 10px;
     }
 
     footer {
-      margin-top: 50px;
-      background: #222;
-      color: white;
+      background: #1a202c;
+      color: #a0aec0;
       text-align: center;
-      padding: 20px;
+      padding: 30px;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -197,57 +296,91 @@
 
   <header>
     <h1>Dhanbari Directory</h1>
-    <p>Find Shops, Services & Emergency Contacts</p>
+    <p>Find Shops, Emergency Services & Locations in Dhanbari Upazila</p>
   </header>
 
   <div class="container">
 
-    <!-- Google Map Integration -->
-    <div class="map">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116002.17987479107!2d89.92668565!3d24.6901849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fd88c6bf7111cb%3A0xee4f9b7c2a4dc3ca!2sDhanbari%20Upazila!5e0!3m2!1sen!2sbd!4v1785254697993!5m2!1sen!2sbd">
-      </iframe>
+    <!-- Map Card -->
+    <div class="map-card">
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116002.17987479107!2d89.92668565!3d24.6901849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fd88c6bf7111cb%3A0xee4f9b7c2a4dc3ca!2sDhanbari%20Upazila!5e0!3m2!1sen!2sbd!4v1785254697993!5m2!1sen!2sbd"></iframe>
+      </div>
     </div>
 
-    <!-- Live Search Input -->
+    <!-- Search Bar -->
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search shop name, market or category...">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Search by shop name, market, category...">
     </div>
 
-    <!-- Shops Container (Dynamically Filled from Database) -->
-    <div class="cards" id="shopList">
-      <!-- Data will be dynamically appended here -->
+    <!-- Dynamic Shop Grid -->
+    <div class="cards-grid" id="shopList">
+      <!-- Static Demo Items (Data from Firebase will be appended below) -->
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=500" class="card-img" alt="Pharmacy">
+          <span class="category-badge">Pharmacy</span>
+        </div>
+        <div class="card-content">
+          <div>
+            <h3 class="card-title">Rahman Pharmacy</h3>
+            <p class="card-info"><i class="fa-solid fa-location-dot"></i> Dhanbari Bazar</p>
+            <p class="card-info"><i class="fa-solid fa-phone"></i> 01711000000</p>
+          </div>
+          <div class="card-actions">
+            <a href="tel:01711000000" class="btn-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Hidden Admin Access Section -->
-    <div class="admin-toggle">
-      <button class="btn-secondary" onclick="openAdminLogin()">Admin Panel (Owner Only)</button>
+    <!-- Admin Access Trigger -->
+    <div class="admin-trigger">
+      <button class="btn-admin-access" onclick="accessAdminPanel()">
+        <i class="fa-solid fa-lock"></i> Admin Panel Access
+      </button>
     </div>
 
-    <div class="admin-panel" id="adminPanel">
-      <h2>Add New Shop (Admin Only)</h2>
+    <!-- Protected Admin Panel -->
+    <div class="admin-form-card" id="adminPanel">
+      <h2><i class="fa-solid fa-store"></i> Add New Business / Shop</h2>
       <form id="shopForm">
-        <input type="text" id="name" placeholder="Shop Name" required>
-        <input type="text" id="address" placeholder="Bazar / Address Location" required>
-        <input type="text" id="phone" placeholder="Phone Number" required>
-        
-        <label style="display:block; margin-top:10px; font-weight:bold;">Shop Photo:</label>
-        <input type="file" id="photo" accept="image/*" required>
-
-        <button type="submit" class="btn-primary" id="submitBtn">Save Shop</button>
+        <div class="form-group">
+          <label>Shop Name</label>
+          <input type="text" class="form-control" id="name" placeholder="e.g. Modern Electronics" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" class="form-control" id="category" placeholder="e.g. Electronics, Medical, Clothes" required>
+        </div>
+        <div class="form-group">
+          <label>Location / Address</label>
+          <input type="text" class="form-control" id="address" placeholder="e.g. Bus Stand Market, Dhanbari" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" class="form-control" id="phone" placeholder="e.g. 017XXXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Image Direct Web URL (Optional)</label>
+          <input type="url" class="form-control" id="imageUrl" placeholder="Paste image web link (https://...)">
+        </div>
+        <button type="submit" class="btn-submit" id="saveBtn">Save To Directory</button>
       </form>
     </div>
 
   </div>
 
   <footer>
-    © 2026 Dhanbari Directory | Developed for Upazila Information
+    <p>© 2026 Dhanbari Upazila Directory. All Rights Reserved.</p>
   </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Firebase Config
+    // Firebase Setup
     const firebaseConfig = {
       apiKey: "AIzaSyC9KaBjt9pH2Io1Xq5z4nq1URmY7C6GbYI",
       authDomain: "dhanbari-directory.firebaseapp.com",
@@ -260,114 +393,95 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Cloudinary Credentials (Replace with yours)
-    const CLOUD_NAME = "YOUR_CLOUD_NAME"; 
-    const UPLOAD_PRESET = "YOUR_UPLOAD_PRESET"; 
+    // Admin Passcode
+    const ADMIN_PASS = "1234";
 
-    // Admin Passcode (Change this password for your security)
-    const ADMIN_PASSWORD = "1234";
-
-    // Show Admin Panel on Password Match
-    window.openAdminLogin = function() {
+    window.accessAdminPanel = function() {
       let pwd = prompt("Enter Admin Password:");
-      if (pwd === ADMIN_PASSWORD) {
+      if (pwd === ADMIN_PASS) {
         document.getElementById("adminPanel").style.display = "block";
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-      } else if (pwd !== null) {
-        alert("Wrong Password!");
+      } else if(pwd !== null) {
+        alert("Incorrect Password!");
       }
-
     }
 
-    // Load Shops from Firebase
-    async function loadShops() {
+    // Load Database Records
+    async function fetchShops() {
       const shopList = document.getElementById("shopList");
-      shopList.innerHTML = "";
-
       try {
         const querySnapshot = await getDocs(collection(db, "shops"));
         querySnapshot.forEach((doc) => {
           const data = doc.data();
-          const defaultImg = "https://via.placeholder.com/300x180?text=No+Image";
-          
+          const fallbackImg = "https://images.unsplash.com/photo-1582037928769-181f2644ecb7?w=500";
+
           const cardHtml = `
             <div class="card">
-              <img src="${data.image || defaultImg}" class="card-img" alt="${data.name}">
-              <div class="card-body">
+              <div class="card-img-wrapper">
+                <img src="${data.image || fallbackImg}" class="card-img" alt="${data.name}">
+                <span class="category-badge">${data.category || 'General'}</span>
+              </div>
+              <div class="card-content">
                 <div>
-                  <h3>${data.name}</h3>
-                  <p>📍 ${data.address}</p>
-                  <p>📞 ${data.phone}</p>
+                  <h3 class="card-title">${data.name}</h3>
+                  <p class="card-info"><i class="fa-solid fa-location-dot"></i> ${data.address}</p>
+                  <p class="card-info"><i class="fa-solid fa-phone"></i> ${data.phone}</p>
                 </div>
-                <a href="tel:${data.phone}" class="call-btn">Call Now</a>
+                <div class="card-actions">
+                  <a href="tel:${data.phone}" class="btn-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+                </div>
               </div>
             </div>
           `;
           shopList.innerHTML += cardHtml;
         });
-      } catch (error) {
-        console.error("Error loading shops: ", error);
+      } catch (err) {
+        console.error("Firestore Load Error:", err);
       }
     }
 
-    loadShops();
+    fetchShops();
 
-    // Upload Image to Cloudinary & Save Data to Firestore
+    // Insert New Record
     document.getElementById("shopForm").addEventListener("submit", async function(e) {
       e.preventDefault();
-
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.innerText = "Uploading Image & Saving...";
-      submitBtn.disabled = true;
+      
+      const saveBtn = document.getElementById("saveBtn");
+      saveBtn.innerText = "Saving Data...";
+      saveBtn.disabled = true;
 
       const name = document.getElementById("name").value;
+      const category = document.getElementById("category").value;
       const address = document.getElementById("address").value;
       const phone = document.getElementById("phone").value;
-      const photoFile = document.getElementById("photo").files[0];
+      const imageUrl = document.getElementById("imageUrl").value;
 
       try {
-        let imageUrl = "";
-
-        // Image Upload Logic
-        if (photoFile && CLOUD_NAME !== "YOUR_CLOUD_NAME") {
-          const formData = new FormData();
-          formData.append("file", photoFile);
-          formData.append("upload_preset", UPLOAD_PRESET);
-
-          const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
-            method: "POST",
-            body: formData
-          });
-          const imgData = await res.json();
-          imageUrl = imgData.secure_url;
-        }
-
-        // Save Shop Data to Firebase
         await addDoc(collection(db, "shops"), {
           name: name,
+          category: category,
           address: address,
           phone: phone,
           image: imageUrl
         });
 
-        alert("New Shop Added Successfully!");
+        alert("Shop successfully added to directory!");
         location.reload();
-
       } catch (error) {
-        alert("Error: " + error.message);
-        submitBtn.innerText = "Save Shop";
-        submitBtn.disabled = false;
+        alert("Save Failed: " + error.message);
+        saveBtn.innerText = "Save To Directory";
+        saveBtn.disabled = false;
       }
     });
 
-    // Real-Time Search Filter
+    // Realtime Search Engine
     document.getElementById("searchInput").addEventListener("keyup", function() {
-      let filter = this.value.toLowerCase();
+      let query = this.value.toLowerCase();
       let cards = document.querySelectorAll("#shopList .card");
 
       cards.forEach(card => {
-        let text = card.textContent.toLowerCase();
-        if (text.includes(filter)) {
+        let content = card.textContent.toLowerCase();
+        if (content.includes(query)) {
           card.style.display = "flex";
         } else {
           card.style.display = "none";
