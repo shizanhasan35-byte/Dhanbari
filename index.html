@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -9,117 +11,160 @@
 <style>
 
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f7f8;
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7f8;
 }
 
 header{
-    background:#0a7d3b;
-    color:white;
-    padding:25px;
-    text-align:center;
+background:#0a7d3b;
+color:white;
+padding:25px;
+text-align:center;
 }
 
 header h1{
-    margin:0;
-    font-size:35px;
+margin:0;
+font-size:35px;
 }
 
 .container{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
+width:90%;
+max-width:1200px;
+margin:auto;
 }
 
 
 .map{
-    margin-top:20px;
-    height:400px;
-    border-radius:15px;
-    overflow:hidden;
-    box-shadow:0 0 15px #ccc;
+margin-top:20px;
+height:400px;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 15px #ccc;
 }
 
+
 .map iframe{
-    width:100%;
-    height:100%;
-    border:0;
+width:100%;
+height:100%;
+border:0;
 }
+
 
 
 .search{
-    margin:25px 0;
+margin:25px 0;
 }
 
+
 .search input{
-    width:100%;
-    padding:15px;
-    font-size:18px;
-    border-radius:10px;
-    border:1px solid #ccc;
+
+width:100%;
+padding:15px;
+font-size:18px;
+border-radius:10px;
+border:1px solid #ccc;
+
 }
+
 
 
 .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+
 }
+
 
 
 .card{
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 0 10px #ddd;
+
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 10px #ddd;
+
 }
+
 
 
 .card h3{
-    color:#0a7d3b;
+
+color:#0a7d3b;
+
 }
+
+
 
 
 form{
-    margin-top:40px;
-    background:white;
-    padding:20px;
-    border-radius:12px;
+
+margin-top:40px;
+background:white;
+padding:20px;
+border-radius:12px;
+
 }
+
 
 
 form input{
-    width:100%;
-    padding:12px;
-    margin:8px 0;
+
+width:100%;
+padding:12px;
+margin:8px 0;
+
 }
+
 
 
 button{
-    background:#0a7d3b;
-    color:white;
-    border:0;
-    padding:12px 25px;
-    border-radius:8px;
-    cursor:pointer;
+
+background:#0a7d3b;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:8px;
+cursor:pointer;
+
 }
+
+
+
+.login-box{
+
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 0 10px #ddd;
+
+}
+
 
 
 footer{
-    margin-top:40px;
-    background:#222;
-    color:white;
-    text-align:center;
-    padding:20px;
+
+margin-top:40px;
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+
 }
+
 
 </style>
 
 </head>
 
 
+
 <body>
+
 
 
 <header>
@@ -132,17 +177,22 @@ footer{
 
 
 
+
 <div class="container">
+
 
 
 <div class="map">
 
-<!-- এখানে আপনার Google Map Link বসাবেন -->
 
-<iframe src="https://www.google.com/maps/embed?...">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d116002.17987479107!2d89.92668565!3d24.6901849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fd88c6bf7111cb%3A0xee4f9b7c2a4dc3ca!2sDhanbari%20Upazila!5e0!3m2!1sen!2sbd!4v1785254697993!5m2!1sen!2sbd">
+
 </iframe>
 
+
 </div>
+
+
 
 
 
@@ -154,7 +204,10 @@ footer{
 
 
 
+
+
 <div class="cards" id="shopList">
+
 
 
 <div class="card">
@@ -169,6 +222,7 @@ footer{
 
 
 
+
 <div class="card">
 
 <h3>Hasan Electronics</h3>
@@ -180,7 +234,10 @@ footer{
 </div>
 
 
+
 </div>
+
+
 
 
 
@@ -199,13 +256,47 @@ footer{
 <input id="phone" placeholder="Phone Number">
 
 
-<button>Add Shop</button>
+
+<button type="submit">
+
+Add Shop
+
+</button>
+
 
 
 </form>
 
 
+
+
+
+
+<div class="login-box">
+
+
+<h2>Google Login</h2>
+
+
+<button onclick="googleLogin()">
+
+Login With Google
+
+</button>
+
+
+<p id="user"></p>
+
+
 </div>
+
+
+
+
+
+</div>
+
+
 
 
 
@@ -214,110 +305,13 @@ footer{
 © 2026 Dhanbari Directory
 
 </footer>
-
-
-
-<script>
-
-
-const form=document.getElementById("shopForm");
-
-const list=document.getElementById("shopList");
-
-
-form.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-
-let name=document.getElementById("name").value;
-
-let address=document.getElementById("address").value;
-
-let phone=document.getElementById("phone").value;
-
-
-
-let card=document.createElement("div");
-
-card.className="card";
-
-
-card.innerHTML=`
-
-<h3>${name}</h3>
-
-<p>${address}</p>
-
-<p>${phone}</p>
-
-`;
-
-
-list.appendChild(card);
-
-
-form.reset();
-
-
-});
-
-
-
-document.getElementById("search").addEventListener("keyup",function(){
-
-
-let value=this.value.toLowerCase();
-
-
-document.querySelectorAll(".card").forEach(card=>{
-
-
-card.style.display=
-
-card.innerText.toLowerCase().includes(value)
-
-?"block"
-
-:"none";
-
-
-});
-
-
-});
-
-
-</script>
-
-<div id="loginBox" style="
-margin-top:30px;
-background:white;
-padding:20px;
-border-radius:10px;
-text-align:center;
-box-shadow:0 0 10px #ddd;
-">
-
-<h2>Login</h2>
-
-<button onclick="googleLogin()">
-Login With Google
-</button>
-
-<p id="user"></p>
-
-</div>
-
-
 <script type="module">
-
-// Firebase SDK
 
 import { initializeApp } from 
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import { 
+
+import {
 getAuth,
 GoogleAuthProvider,
 signInWithPopup
@@ -326,34 +320,56 @@ from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 
-// Firebase config এখানে বসাবেন
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs
+}
+from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+
+// YOUR FIREBASE CONFIG
 
 const firebaseConfig = {
 
-apiKey: "YOUR_API_KEY",
+apiKey: "AIzaSyC9KaBjt9pH2Io1Xq5z4nq1URmY7C6GbYI",
 
-authDomain: "YOUR_DOMAIN",
+authDomain: "dhanbari-directory.firebaseapp.com",
 
-projectId: "YOUR_PROJECT_ID",
+projectId: "dhanbari-directory",
 
-storageBucket: "YOUR_BUCKET",
+storageBucket: "dhanbari-directory.firebasestorage.app",
 
-messagingSenderId: "YOUR_ID",
+messagingSenderId: "471722749607",
 
-appId: "YOUR_APP_ID"
+appId: "1:471722749607:web:6170a9a2207143b33e7582",
+
+measurementId: "G-B06L120G24"
 
 };
 
 
+
 const app = initializeApp(firebaseConfig);
 
+
 const auth = getAuth(app);
+
 
 const provider = new GoogleAuthProvider();
 
 
+const db = getFirestore(app);
 
-window.googleLogin=function(){
+
+
+
+// GOOGLE LOGIN
+
+window.googleLogin = function(){
 
 
 signInWithPopup(auth,provider)
@@ -361,12 +377,12 @@ signInWithPopup(auth,provider)
 .then((result)=>{
 
 
-let user=result.user;
+let user = result.user;
 
 
-document.getElementById("user").innerHTML=
+document.getElementById("user").innerHTML =
 
-"Welcome: "+user.displayName;
+"Welcome " + user.displayName;
 
 
 })
@@ -381,36 +397,10 @@ alert(error.message);
 }
 
 
-</script>
-<script type="module">
-
-import { 
-getFirestore,
-collection,
-addDoc,
-getDocs
-}
-from 
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-// Firebase App থেকে app ব্যবহার করবে
+// SAVE SHOP TO FIRESTORE
 
-import { getApp } 
-from 
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-
-const app = getApp();
-
-const db = getFirestore(app);
-
-
-
-const shopCollection = collection(db,"shops");
-
-
-// Add shop to database
 
 document.getElementById("shopForm")
 .addEventListener("submit",async function(e){
@@ -419,15 +409,17 @@ document.getElementById("shopForm")
 e.preventDefault();
 
 
-let name=document.getElementById("name").value;
 
-let address=document.getElementById("address").value;
+let name = document.getElementById("name").value;
 
-let phone=document.getElementById("phone").value;
+let address = document.getElementById("address").value;
+
+let phone = document.getElementById("phone").value;
 
 
 
-await addDoc(shopCollection,{
+await addDoc(collection(db,"shops"),{
+
 
 name:name,
 
@@ -435,7 +427,9 @@ address:address,
 
 phone:phone
 
+
 });
+
 
 
 alert("Shop Added Successfully");
@@ -449,28 +443,33 @@ location.reload();
 
 
 
-// Load shops from database
-
-async function loadShops(){
 
 
-const snapshot = await getDocs(shopCollection);
+// LOAD SHOP DATA
 
 
+async function loadShop(){
 
-snapshot.forEach((doc)=>{
 
-
-let shop=doc.data();
+const querySnapshot = await getDocs(collection(db,"shops"));
 
 
 
-let div=document.createElement("div");
+querySnapshot.forEach((doc)=>{
+
+
+let shop = doc.data();
+
+
+
+let div = document.createElement("div");
+
 
 div.className="card";
 
 
-div.innerHTML=`
+
+div.innerHTML = `
 
 <h3>${shop.name}</h3>
 
@@ -494,12 +493,17 @@ document.getElementById("shopList")
 
 
 
-loadShops();
+loadShop();
 
 
 
 </script>
 
 
+
 </body>
+
 </html>
+
+
+    
