@@ -290,6 +290,216 @@ card.innerText.toLowerCase().includes(value)
 
 </script>
 
+<div id="loginBox" style="
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px #ddd;
+">
+
+<h2>Login</h2>
+
+<button onclick="googleLogin()">
+Login With Google
+</button>
+
+<p id="user"></p>
+
+</div>
+
+
+<script type="module">
+
+// Firebase SDK
+
+import { initializeApp } from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { 
+getAuth,
+GoogleAuthProvider,
+signInWithPopup
+}
+from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+// Firebase config এখানে বসাবেন
+
+const firebaseConfig = {
+
+apiKey: "YOUR_API_KEY",
+
+authDomain: "YOUR_DOMAIN",
+
+projectId: "YOUR_PROJECT_ID",
+
+storageBucket: "YOUR_BUCKET",
+
+messagingSenderId: "YOUR_ID",
+
+appId: "YOUR_APP_ID"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const provider = new GoogleAuthProvider();
+
+
+
+window.googleLogin=function(){
+
+
+signInWithPopup(auth,provider)
+
+.then((result)=>{
+
+
+let user=result.user;
+
+
+document.getElementById("user").innerHTML=
+
+"Welcome: "+user.displayName;
+
+
+})
+
+.catch((error)=>{
+
+alert(error.message);
+
+});
+
+
+}
+
+
+</script>
+<script type="module">
+
+import { 
+getFirestore,
+collection,
+addDoc,
+getDocs
+}
+from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// Firebase App থেকে app ব্যবহার করবে
+
+import { getApp } 
+from 
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+
+const app = getApp();
+
+const db = getFirestore(app);
+
+
+
+const shopCollection = collection(db,"shops");
+
+
+// Add shop to database
+
+document.getElementById("shopForm")
+.addEventListener("submit",async function(e){
+
+
+e.preventDefault();
+
+
+let name=document.getElementById("name").value;
+
+let address=document.getElementById("address").value;
+
+let phone=document.getElementById("phone").value;
+
+
+
+await addDoc(shopCollection,{
+
+name:name,
+
+address:address,
+
+phone:phone
+
+});
+
+
+alert("Shop Added Successfully");
+
+
+location.reload();
+
+
+});
+
+
+
+
+// Load shops from database
+
+async function loadShops(){
+
+
+const snapshot = await getDocs(shopCollection);
+
+
+
+snapshot.forEach((doc)=>{
+
+
+let shop=doc.data();
+
+
+
+let div=document.createElement("div");
+
+div.className="card";
+
+
+div.innerHTML=`
+
+<h3>${shop.name}</h3>
+
+<p>${shop.address}</p>
+
+<p>${shop.phone}</p>
+
+`;
+
+
+
+document.getElementById("shopList")
+.appendChild(div);
+
+
+
+});
+
+
+}
+
+
+
+loadShops();
+
+
+
+</script>
+
 
 </body>
 </html>
